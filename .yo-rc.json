@@ -1,0 +1,32 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "Kutuphane",
+    "buildTool": "maven",
+    "cacheProvider": null,
+    "clientFramework": "react",
+    "clientTheme": "none",
+    "creationTimestamp": 1796904109438,
+    "databaseType": "sql",
+    "defaultCommand": "app",
+    "devDatabaseType": "h2Disk",
+    "enableHibernateCache": null,
+    "enableTranslation": false,
+    "entities": [],
+    "feignClient": null,
+    "jhipsterVersion": "9.5.0",
+    "jwtSecretKey": "NTI0OGJjMzVjNTI1YzA1YTllYjAwNjc0NDM2ZGNlYTZjNTYwYWJmYTI4NDI0ZTJkZTA5NDQyMzMyMzVmYzM4MGQwNDA3YWRkMGU1NGUxNThlYmJiNzQyMTU2YTE4MDBlYTlhNDUyNTJkYzEyODRiNmY4NmFhM2Y4NDZkODQwYzc=",
+    "microfrontend": null,
+    "microfrontends": [],
+    "nativeLanguage": "en",
+    "packageName": "kz.kutuphane",
+    "prodDatabaseType": "postgresql",
+    "reactive": true,
+    "serverPort": null,
+    "serviceDiscoveryType": null,
+    "syncUserWithIdp": null,
+    "testFrameworks": [],
+    "withAdminUi": true
+  }
+}
