@@ -41,7 +41,7 @@ spring:
       enabled: true
   liquibase:
     # Remove 'faker' if you do not want the sample data to be loaded automatically
-    contexts: dev, faker
+    contexts: dev
     url: jdbc:h2:file:./target/h2db/db/Kutuphane;DB_CLOSE_DELAY=-1
   mail:
     host: localhost

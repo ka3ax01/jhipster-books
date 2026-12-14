@@ -1,0 +1,39 @@
+enum ReadingStatus {
+  UNSET,
+  READING,
+  READ,
+  ABANDONED
+}
+
+entity Book (book) {
+  title String required minlength(1) maxlength(20)
+  author String required minlength(1) maxlength(100)
+  price Integer required min(0)
+  description String maxlength(2000)
+  publishedDate ZonedDateTime
+  url String maxlength(2048)
+}
+
+entity LibraryEntry (library_entry) {
+  status ReadingStatus required
+  favorite Boolean required
+}
+
+entity Shelf (shelf) {
+  name String required minlength(1) maxlength(100)
+}
+
+entity ShelfBook (shelf_book) {
+}
+
+relationship ManyToOne {
+  LibraryEntry{user(login) required} to User with builtInEntity,
+  LibraryEntry{book(title) required} to Book,
+  Shelf{user(login) required} to User with builtInEntity,
+  ShelfBook{shelf(name) required} to Shelf,
+  ShelfBook{libraryEntry required} to LibraryEntry
+}
+
+dto Book, LibraryEntry, Shelf, ShelfBook with mapstruct
+service Book, LibraryEntry, Shelf, ShelfBook with serviceImpl
+paginate Book with pagination

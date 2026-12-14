@@ -1,0 +1,11 @@
+id;status;favorite;user_id;book_id
+1;READING;false;1;1
+2;ABANDONED;true;2;2
+3;READING;false;2;3
+4;UNSET;false;2;4
+5;UNSET;true;1;5
+6;ABANDONED;true;1;6
+7;READ;false;1;7
+8;UNSET;false;1;8
+9;READING;true;1;9
+10;READ;true;1;10

@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20261214114613"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "entityTableName": "library_entry",
+  "fields": [
+    {
+      "fieldName": "status",
+      "fieldType": "ReadingStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "UNSET,READING,READ,ABANDONED"
+    },
+    {
+      "fieldName": "favorite",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "incrementalChangelog": true,
+  "name": "LibraryEntry",
+  "relationships": [
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "user",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required",
+      "relationshipWithBuiltInEntity": true
+    },
+    {
+      "otherEntityField": "title",
+      "otherEntityName": "book",
+      "relationshipName": "book",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

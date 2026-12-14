@@ -19,7 +19,16 @@
     <property name="timeType" value="time(6)" dbms="postgresql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261210125849_added_entity_Book.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261214114613_added_entity_LibraryEntry.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261214114614_added_entity_Shelf.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261214114615_added_entity_ShelfBook.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20261214114613_added_entity_constraints_LibraryEntry.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261214114614_added_entity_constraints_Shelf.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261214114615_added_entity_constraints_ShelfBook.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20261214114616_updated_entity_Book.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261214114616_updated_entity_migrate_Book.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

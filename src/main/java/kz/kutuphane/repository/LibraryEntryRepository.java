@@ -1,0 +1,66 @@
+package kz.kutuphane.repository;
+
+import kz.kutuphane.domain.LibraryEntry;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.r2dbc.repository.Query;
+import org.springframework.data.repository.reactive.ReactiveCrudRepository;
+import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+/**
+ * Spring Data R2DBC repository for the LibraryEntry entity.
+ */
+@SuppressWarnings("unused")
+@Repository
+public interface LibraryEntryRepository extends ReactiveCrudRepository<LibraryEntry, Long>, LibraryEntryRepositoryInternal {
+    @Override
+    Mono<LibraryEntry> findOneWithEagerRelationships(Long id);
+
+    @Override
+    Flux<LibraryEntry> findAllWithEagerRelationships();
+
+    @Override
+    Flux<LibraryEntry> findAllWithEagerRelationships(Pageable page);
+
+    @Query("SELECT * FROM library_entry entity WHERE entity.user_id = :id")
+    Flux<LibraryEntry> findByUser(Long id);
+
+    @Query("SELECT * FROM library_entry entity WHERE entity.user_id IS NULL")
+    Flux<LibraryEntry> findAllWhereUserIsNull();
+
+    @Query("SELECT * FROM library_entry entity WHERE entity.book_id = :id")
+    Flux<LibraryEntry> findByBook(Long id);
+
+    @Query("SELECT * FROM library_entry entity WHERE entity.book_id = :book_id and entity.user_id = :user_id")
+    Mono<LibraryEntry> findByBookIdAndUserId(long book_id, long iser_id);
+
+    @Query("SELECT * FROM library_entry entity WHERE entity.book_id IS NULL")
+    Flux<LibraryEntry> findAllWhereBookIsNull();
+
+    @Override
+    <S extends LibraryEntry> Mono<S> save(S entity);
+
+    @Override
+    Flux<LibraryEntry> findAll();
+
+    @Override
+    Mono<LibraryEntry> findById(Long id);
+
+    @Override
+    Mono<Void> deleteById(Long id);
+}
+
+interface LibraryEntryRepositoryInternal {
+    Flux<LibraryEntry> findAllBy(Pageable pageable);
+
+    Flux<LibraryEntry> findAll();
+
+    Mono<LibraryEntry> findById(Long id);
+
+    Mono<LibraryEntry> findOneWithEagerRelationships(Long id);
+
+    Flux<LibraryEntry> findAllWithEagerRelationships();
+
+    Flux<LibraryEntry> findAllWithEagerRelationships(Pageable page);
+}
