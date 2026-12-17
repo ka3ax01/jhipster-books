@@ -81,6 +81,6 @@ public class LibraryEntryServiceImpl implements LibraryEntryService {
     @Override
     public Mono<Void> delete(Long id) {
         LOG.debug("Request to delete LibraryEntry : {}", id);
-        return libraryEntryRepository.deleteById(id);
+        return libraryEntryRepository.removeAllShelfLinks(id).then(libraryEntryRepository.deleteById(id));
     }
 }

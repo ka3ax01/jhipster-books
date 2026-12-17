@@ -110,6 +110,7 @@ class ShelfResourceIT {
 
     public static void deleteEntities(R2dbcEntityTemplate template) {
         try {
+            template.getDatabaseClient().sql("DELETE FROM rel_shelf__library_entry").then().block();
             template.delete(Shelf.class).all().block();
         } catch (Exception e) {
             // It can fail, if other entities are still referring this - it will be removed later.

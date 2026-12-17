@@ -1,8 +1,11 @@
 package kz.kutuphane.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Set;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
@@ -28,6 +31,10 @@ public class Shelf implements Serializable {
 
     @org.springframework.data.annotation.Transient
     private User user;
+
+    @org.springframework.data.annotation.Transient
+    @JsonIgnoreProperties(value = { "user", "book", "shelves" }, allowSetters = true)
+    private Set<LibraryEntry> libraryEntries = new HashSet<>();
 
     @Column("user_id")
     private Long userId;
@@ -71,6 +78,29 @@ public class Shelf implements Serializable {
 
     public Shelf user(User user) {
         this.setUser(user);
+        return this;
+    }
+
+    public Set<LibraryEntry> getLibraryEntries() {
+        return this.libraryEntries;
+    }
+
+    public void setLibraryEntries(Set<LibraryEntry> libraryEntries) {
+        this.libraryEntries = libraryEntries;
+    }
+
+    public Shelf libraryEntries(Set<LibraryEntry> libraryEntries) {
+        this.setLibraryEntries(libraryEntries);
+        return this;
+    }
+
+    public Shelf addLibraryEntry(LibraryEntry libraryEntry) {
+        this.libraryEntries.add(libraryEntry);
+        return this;
+    }
+
+    public Shelf removeLibraryEntry(LibraryEntry libraryEntry) {
+        this.libraryEntries.remove(libraryEntry);
         return this;
     }
 

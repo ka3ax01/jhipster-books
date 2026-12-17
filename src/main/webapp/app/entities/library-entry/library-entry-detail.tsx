@@ -39,6 +39,17 @@ export const LibraryEntryDetail = () => {
           <dd>{libraryEntryEntity.user ? libraryEntryEntity.user.login : ''}</dd>
           <dt>Book</dt>
           <dd>{libraryEntryEntity.book ? libraryEntryEntity.book.title : ''}</dd>
+          <dt>Shelf</dt>
+          <dd>
+            {libraryEntryEntity.shelves
+              ? libraryEntryEntity.shelves.map((val, i) => (
+                  <span key={val.id}>
+                    <a>{val.name}</a>
+                    {libraryEntryEntity.shelves && i === libraryEntryEntity.shelves.length - 1 ? '' : ', '}
+                  </span>
+                ))
+              : null}
+          </dd>
         </dl>
         <Button as={Link as any} to="/library-entry" replace variant="info" data-cy="entityDetailsBackButton">
           <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Back</span>

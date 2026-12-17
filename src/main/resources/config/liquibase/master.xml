@@ -30,5 +30,8 @@
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <include file="config/liquibase/changelog/20261214114616_updated_entity_Book.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261214114616_updated_entity_migrate_Book.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217065536_updated_entity_Shelf.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217065536_updated_entity_migrate_Shelf.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261217065536_updated_entity_constraints_Shelf.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

@@ -98,6 +98,9 @@ export const LibraryEntry = () => {
                 <th>
                   Book <FontAwesomeIcon icon="sort" />
                 </th>
+                <th>
+                  Shelf <FontAwesomeIcon icon="sort" />
+                </th>
                 <th />
               </tr>
             </thead>
@@ -113,6 +116,16 @@ export const LibraryEntry = () => {
                   <td>{libraryEntry.favorite ? 'true' : 'false'}</td>
                   <td>{libraryEntry.user ? libraryEntry.user.login : ''}</td>
                   <td>{libraryEntry.book ? <Link to={`/book/${libraryEntry.book.id}`}>{libraryEntry.book.title}</Link> : ''}</td>
+                  <td>
+                    {libraryEntry.shelves
+                      ? libraryEntry.shelves.map((val, j) => (
+                          <span key={j}>
+                            <Link to={`/shelf/${val.id}`}>{val.name}</Link>
+                            {j === libraryEntry.shelves.length - 1 ? '' : ', '}
+                          </span>
+                        ))
+                      : null}
+                  </td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button

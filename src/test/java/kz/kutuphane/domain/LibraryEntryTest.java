@@ -2,8 +2,11 @@ package kz.kutuphane.domain;
 
 import static kz.kutuphane.domain.BookTestSamples.*;
 import static kz.kutuphane.domain.LibraryEntryTestSamples.*;
+import static kz.kutuphane.domain.ShelfTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.HashSet;
+import java.util.Set;
 import kz.kutuphane.web.rest.TestUtil;
 import org.junit.jupiter.api.Test;
 
@@ -33,5 +36,27 @@ class LibraryEntryTest {
 
         libraryEntry.book(null);
         assertThat(libraryEntry.getBook()).isNull();
+    }
+
+    @Test
+    void shelfTest() {
+        LibraryEntry libraryEntry = getLibraryEntryRandomSampleGenerator();
+        Shelf shelfBack = getShelfRandomSampleGenerator();
+
+        libraryEntry.addShelf(shelfBack);
+        assertThat(libraryEntry.getShelves()).containsOnly(shelfBack);
+        assertThat(shelfBack.getLibraryEntries()).containsOnly(libraryEntry);
+
+        libraryEntry.removeShelf(shelfBack);
+        assertThat(libraryEntry.getShelves()).doesNotContain(shelfBack);
+        assertThat(shelfBack.getLibraryEntries()).doesNotContain(libraryEntry);
+
+        libraryEntry.shelves(new HashSet<>(Set.of(shelfBack)));
+        assertThat(libraryEntry.getShelves()).containsOnly(shelfBack);
+        assertThat(shelfBack.getLibraryEntries()).containsOnly(libraryEntry);
+
+        libraryEntry.setShelves(new HashSet<>());
+        assertThat(libraryEntry.getShelves()).doesNotContain(shelfBack);
+        assertThat(shelfBack.getLibraryEntries()).doesNotContain(libraryEntry);
     }
 }
