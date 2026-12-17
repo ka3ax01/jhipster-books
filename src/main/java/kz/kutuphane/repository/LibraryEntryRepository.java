@@ -55,8 +55,14 @@ public interface LibraryEntryRepository extends ReactiveCrudRepository<LibraryEn
     Mono<Integer> updateFavorite(long entryId, long userId, boolean favorite);
 
     @Modifying
-    @Query("DELETE FROM shelf_book WHERE library_entry_id IN (SELECT id FROM library_entry WHERE id = :entryId AND user_id = :userId)")
+    @Query(
+        "DELETE FROM rel_shelf__library_entry WHERE library_entry_id IN (SELECT id FROM library_entry WHERE id = :entryId AND user_id = :userId)"
+    )
     Mono<Integer> removeFromShelves(long entryId, long userId);
+
+    @Modifying
+    @Query("DELETE FROM rel_shelf__library_entry WHERE library_entry_id = :entryId")
+    Mono<Integer> removeAllShelfLinks(Long entryId);
 
     @Modifying
     @Query("DELETE FROM library_entry WHERE id = :entryId AND user_id = :userId")
@@ -76,6 +82,10 @@ public interface LibraryEntryRepository extends ReactiveCrudRepository<LibraryEn
 }
 
 interface LibraryEntryRepositoryInternal {
+    Flux<LibraryEntry> findAllByShelf(Long shelfId, Long userId, Pageable pageable);
+
+    Mono<Long> countByShelf(Long shelfId, Long userId);
+
     Flux<LibraryEntry> findAllBy(Criteria criteria, Pageable pageable);
 
     Mono<Long> countBy(Criteria criteria);

@@ -33,6 +33,17 @@ export const ShelfDetail = () => {
           <dd>{shelfEntity.name}</dd>
           <dt>User</dt>
           <dd>{shelfEntity.user ? shelfEntity.user.login : ''}</dd>
+          <dt>Library Entry</dt>
+          <dd>
+            {shelfEntity.libraryEntries
+              ? shelfEntity.libraryEntries.map((val, i) => (
+                  <span key={val.id}>
+                    <a>{val.id}</a>
+                    {shelfEntity.libraryEntries && i === shelfEntity.libraryEntries.length - 1 ? '' : ', '}
+                  </span>
+                ))
+              : null}
+          </dd>
         </dl>
         <Button as={Link as any} to="/shelf" replace variant="info" data-cy="entityDetailsBackButton">
           <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Back</span>

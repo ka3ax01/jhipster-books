@@ -2,7 +2,9 @@ package kz.kutuphane.service.dto;
 
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A DTO for the {@link kz.kutuphane.domain.Shelf} entity.
@@ -18,6 +20,8 @@ public class ShelfDTO implements Serializable {
 
     @NotNull
     private UserDTO user;
+
+    private Set<LibraryEntryDTO> libraryEntries = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -41,6 +45,14 @@ public class ShelfDTO implements Serializable {
 
     public void setUser(UserDTO user) {
         this.user = user;
+    }
+
+    public Set<LibraryEntryDTO> getLibraryEntries() {
+        return libraryEntries;
+    }
+
+    public void setLibraryEntries(Set<LibraryEntryDTO> libraryEntries) {
+        this.libraryEntries = libraryEntries;
     }
 
     @Override
@@ -71,6 +83,7 @@ public class ShelfDTO implements Serializable {
             "id=" + getId() +
             ", name='" + getName() + "'" +
             ", user=" + getUser() +
+            ", libraryEntries=" + getLibraryEntries() +
             "}";
     }
 }

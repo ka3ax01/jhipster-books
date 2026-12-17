@@ -25,6 +25,13 @@
       "relationshipType": "many-to-one",
       "relationshipValidateRules": "required",
       "relationshipWithBuiltInEntity": true
+    },
+    {
+      "otherEntityName": "libraryEntry",
+      "otherEntityRelationshipName": "shelf",
+      "relationshipName": "libraryEntry",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
     }
   ],
   "searchEngine": "no",

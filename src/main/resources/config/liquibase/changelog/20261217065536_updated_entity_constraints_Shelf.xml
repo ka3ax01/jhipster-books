@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+
+    <!--
+        Added the relationship constraints for entity Shelf.
+    -->
+    <changeSet id="20261217065536-relationship-foreign-keys" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="shelf_id"
+                                 baseTableName="rel_shelf__library_entry"
+                                 constraintName="fk_rel_shelf__library_entry__shelf_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="shelf"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="library_entry_id"
+                                 baseTableName="rel_shelf__library_entry"
+                                 constraintName="fk_rel_shelf__library_entry__library_entry_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="library_entry"
+                                 />
+    </changeSet>
+</databaseChangeLog>

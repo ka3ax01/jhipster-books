@@ -60,6 +60,7 @@ public class LibraryEntryAsserts {
     public static void assertLibraryEntryUpdatableRelationshipsEquals(LibraryEntry expected, LibraryEntry actual) {
         assertThat(actual)
             .as("Verify LibraryEntry relationships")
-            .satisfies(a -> assertThat(a.getBook()).as("check book").isEqualTo(expected.getBook()));
+            .satisfies(a -> assertThat(a.getBook()).as("check book").isEqualTo(expected.getBook()))
+            .satisfies(a -> assertThat(a.getShelves()).as("check shelves").isEqualTo(expected.getShelves()));
     }
 }

@@ -92,6 +92,9 @@ export const Shelf = () => {
                 <th>
                   User <FontAwesomeIcon icon="sort" />
                 </th>
+                <th>
+                  Library Entry <FontAwesomeIcon icon="sort" />
+                </th>
                 <th />
               </tr>
             </thead>
@@ -105,6 +108,16 @@ export const Shelf = () => {
                   </td>
                   <td>{shelf.name}</td>
                   <td>{shelf.user ? shelf.user.login : ''}</td>
+                  <td>
+                    {shelf.libraryEntries
+                      ? shelf.libraryEntries.map((val, j) => (
+                          <span key={j}>
+                            <Link to={`/library-entry/${val.id}`}>{val.id}</Link>
+                            {j === shelf.libraryEntries.length - 1 ? '' : ', '}
+                          </span>
+                        ))
+                      : null}
+                  </td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/shelf/${shelf.id}`} variant="info" size="sm" data-cy="entityDetailsButton">

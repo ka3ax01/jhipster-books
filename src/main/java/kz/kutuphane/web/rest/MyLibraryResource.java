@@ -1,11 +1,11 @@
 package kz.kutuphane.web.rest;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import kz.kutuphane.domain.enumeration.ReadingStatus;
 import kz.kutuphane.service.MyLibraryService;
 import kz.kutuphane.service.dto.LibraryEntryDTO;
+import kz.kutuphane.service.dto.LibraryEntryFavoriteDTO;
 import kz.kutuphane.service.dto.LibraryEntryStatusDto;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -54,11 +54,9 @@ public class MyLibraryResource {
         return myLibraryService.updateStatus(bookId, body.getStatus());
     }
 
-    public record FavoriteRequest(@NotNull Boolean favorite) {}
-
     @PatchMapping("/{bookId}/favorite")
-    public Mono<LibraryEntryDTO> updateFavorite(@PathVariable long bookId, @Valid @RequestBody FavoriteRequest body) {
-        return myLibraryService.updateFavorite(bookId, body.favorite());
+    public Mono<LibraryEntryDTO> updateFavorite(@PathVariable long bookId, @Valid @RequestBody LibraryEntryFavoriteDTO body) {
+        return myLibraryService.updateFavorite(bookId, body.getFavorite());
     }
 
     @DeleteMapping("/{bookId}")

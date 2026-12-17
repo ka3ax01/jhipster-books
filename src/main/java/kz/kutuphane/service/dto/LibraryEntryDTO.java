@@ -2,7 +2,9 @@ package kz.kutuphane.service.dto;
 
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import kz.kutuphane.domain.enumeration.ReadingStatus;
 
 /**
@@ -24,6 +26,8 @@ public class LibraryEntryDTO implements Serializable {
 
     @NotNull
     private BookDTO book;
+
+    private Set<ShelfDTO> shelves = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -65,6 +69,14 @@ public class LibraryEntryDTO implements Serializable {
         this.book = book;
     }
 
+    public Set<ShelfDTO> getShelves() {
+        return shelves;
+    }
+
+    public void setShelves(Set<ShelfDTO> shelves) {
+        this.shelves = shelves;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -95,6 +107,7 @@ public class LibraryEntryDTO implements Serializable {
             ", favorite='" + getFavorite() + "'" +
             ", user=" + getUser() +
             ", book=" + getBook() +
+            ", shelves=" + getShelves() +
             "}";
     }
 }

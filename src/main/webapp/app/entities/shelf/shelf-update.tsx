@@ -6,7 +6,9 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useAppDispatch, useAppSelector } from 'app/config/store';
+import { getEntities as getLibraryEntries } from 'app/entities/library-entry/library-entry.reducer';
 import { getUsers } from 'app/modules/administration/user-management/user-management.reducer';
+import { mapIdList } from 'app/shared/util/entity-utils';
 
 import { createEntity, getEntity, reset, updateEntity } from './shelf.reducer';
 
@@ -19,6 +21,7 @@ export const ShelfUpdate = () => {
   const isNew = id === undefined;
 
   const users = useAppSelector(state => state.userManagement.users);
+  const libraryEntries = useAppSelector(state => state.libraryEntry.entities);
   const shelfEntity = useAppSelector(state => state.shelf.entity);
   const loading = useAppSelector(state => state.shelf.loading);
   const updating = useAppSelector(state => state.shelf.updating);
@@ -36,6 +39,7 @@ export const ShelfUpdate = () => {
     }
 
     dispatch(getUsers({}));
+    dispatch(getLibraryEntries({}));
   }, []);
 
   useEffect(() => {
@@ -53,6 +57,7 @@ export const ShelfUpdate = () => {
       ...shelfEntity,
       ...values,
       user: users.find(it => it.id.toString() === values.user?.toString()),
+      libraryEntries: mapIdList(values.libraryEntries),
     };
 
     if (isNew) {
@@ -68,6 +73,7 @@ export const ShelfUpdate = () => {
       : {
           ...shelfEntity,
           user: shelfEntity?.user?.id,
+          libraryEntries: shelfEntity?.libraryEntries?.map(e => e.id.toString()),
         };
 
   return (
@@ -109,6 +115,23 @@ export const ShelfUpdate = () => {
                   : null}
               </ValidatedField>
               <FormText>This field is required.</FormText>
+              <ValidatedField
+                label="Library Entry"
+                id="shelf-libraryEntry"
+                data-cy="libraryEntry"
+                type="select"
+                multiple
+                name="libraryEntries"
+              >
+                <option value="" key="0" />
+                {libraryEntries
+                  ? libraryEntries.map(otherEntity => (
+                      <option value={otherEntity.id} key={otherEntity.id}>
+                        {otherEntity.id}
+                      </option>
+                    ))
+                  : null}
+              </ValidatedField>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/shelf" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;

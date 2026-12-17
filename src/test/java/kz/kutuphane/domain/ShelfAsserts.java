@@ -57,6 +57,8 @@ public class ShelfAsserts {
      * @param actual the actual entity
      */
     public static void assertShelfUpdatableRelationshipsEquals(Shelf expected, Shelf actual) {
-        // empty method
+        assertThat(actual)
+            .as("Verify Shelf relationships")
+            .satisfies(a -> assertThat(a.getLibraryEntries()).as("check libraryEntries").isEqualTo(expected.getLibraryEntries()));
     }
 }
