@@ -5,9 +5,12 @@ import java.util.Map;
 import kz.kutuphane.domain.Book;
 import kz.kutuphane.domain.LibraryEntry;
 import kz.kutuphane.domain.User;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.r2dbc.convert.R2dbcConverter;
 import org.springframework.data.r2dbc.core.R2dbcEntityTemplate;
 import org.springframework.data.r2dbc.dialect.R2dbcDialect;
+import org.springframework.data.relational.core.query.Criteria;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 /**
@@ -32,6 +35,16 @@ class LibraryEntryRepositoryInternalImpl extends AbstractR2dbcRepository<Library
 
     public LibraryEntryRepositoryInternalImpl(R2dbcEntityTemplate template, R2dbcConverter converter, R2dbcDialect dialect) {
         super(LibraryEntry.class, template, converter, dialect);
+    }
+
+    @Override
+    public Flux<LibraryEntry> findAllBy(Criteria criteria, Pageable pageable) {
+        return super.findAllBy(criteria, pageable);
+    }
+
+    @Override
+    public Mono<Long> countBy(Criteria criteria) {
+        return super.countBy(criteria);
     }
 
     @Override

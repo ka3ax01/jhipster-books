@@ -1,4 +1,3 @@
-import path from 'node:path';
 import { URL, fileURLToPath } from 'node:url';
 
 import react from '@vitejs/plugin-react';
@@ -7,7 +6,6 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 const { getAbsoluteFSPath } = await import('swagger-ui-dist');
 const swaggerUiPath = getAbsoluteFSPath();
-const webappDir = fileURLToPath(new URL('./src/main/webapp/', import.meta.url));
 
 const development = process.env.NODE_ENV !== 'production';
 
@@ -24,10 +22,7 @@ const config = defineConfig({
             normalizePath(fileURLToPath(new URL('./src/main/webapp/swagger-ui/index.html', import.meta.url))),
           ],
           dest: 'swagger-ui',
-          rename: (name, ext, srcPath) => {
-            const rel = path.relative(webappDir, path.dirname(srcPath)).replace(/^(\.\.\/)+/, '');
-            return `${'../'.repeat(rel === '.' ? 0 : rel.split('/').length)}${name}.${ext}`;
-          },
+          rename: { stripBase: true },
         },
       ],
     }),

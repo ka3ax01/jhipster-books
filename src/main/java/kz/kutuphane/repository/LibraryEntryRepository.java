@@ -2,7 +2,9 @@ package kz.kutuphane.repository;
 
 import kz.kutuphane.domain.LibraryEntry;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.r2dbc.repository.Modifying;
 import org.springframework.data.r2dbc.repository.Query;
+import org.springframework.data.relational.core.query.Criteria;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Flux;
@@ -33,10 +35,32 @@ public interface LibraryEntryRepository extends ReactiveCrudRepository<LibraryEn
     Flux<LibraryEntry> findByBook(Long id);
 
     @Query("SELECT * FROM library_entry entity WHERE entity.book_id = :book_id and entity.user_id = :user_id")
-    Mono<LibraryEntry> findByBookIdAndUserId(long book_id, long iser_id);
+    Mono<LibraryEntry> findByBookIdAndUserId(long book_id, long user_id);
 
     @Query("SELECT * FROM library_entry entity WHERE entity.book_id IS NULL")
     Flux<LibraryEntry> findAllWhereBookIsNull();
+
+    @Modifying
+    @Query(
+        """
+            UPDATE library_entry
+            SET status = :status
+            WHERE id = :entryId AND user_id = :userId
+        """
+    )
+    Mono<Integer> updateStatus(long entryId, long userId, String status);
+
+    @Modifying
+    @Query("UPDATE library_entry SET favorite = :favorite WHERE id = :entryId AND user_id = :userId")
+    Mono<Integer> updateFavorite(long entryId, long userId, boolean favorite);
+
+    @Modifying
+    @Query("DELETE FROM shelf_book WHERE library_entry_id IN (SELECT id FROM library_entry WHERE id = :entryId AND user_id = :userId)")
+    Mono<Integer> removeFromShelves(long entryId, long userId);
+
+    @Modifying
+    @Query("DELETE FROM library_entry WHERE id = :entryId AND user_id = :userId")
+    Mono<Integer> removeEntry(long entryId, long userId);
 
     @Override
     <S extends LibraryEntry> Mono<S> save(S entity);
@@ -52,6 +76,10 @@ public interface LibraryEntryRepository extends ReactiveCrudRepository<LibraryEn
 }
 
 interface LibraryEntryRepositoryInternal {
+    Flux<LibraryEntry> findAllBy(Criteria criteria, Pageable pageable);
+
+    Mono<Long> countBy(Criteria criteria);
+
     Flux<LibraryEntry> findAllBy(Pageable pageable);
 
     Flux<LibraryEntry> findAll();
