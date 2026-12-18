@@ -2,12 +2,14 @@ package kz.kutuphane.service.impl;
 
 import kz.kutuphane.domain.criteria.BookCriteria;
 import kz.kutuphane.repository.BookRepository;
+import kz.kutuphane.security.AuthoritiesConstants;
 import kz.kutuphane.service.BookService;
 import kz.kutuphane.service.dto.BookDTO;
 import kz.kutuphane.service.mapper.BookMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
@@ -32,18 +34,21 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<BookDTO> save(BookDTO bookDTO) {
         LOG.debug("Request to save Book : {}", bookDTO);
         return bookRepository.save(bookMapper.toEntity(bookDTO)).map(bookMapper::toDto);
     }
 
     @Override
+    @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<BookDTO> update(BookDTO bookDTO) {
         LOG.debug("Request to update Book : {}", bookDTO);
         return bookRepository.save(bookMapper.toEntity(bookDTO)).map(bookMapper::toDto);
     }
 
     @Override
+    @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<BookDTO> partialUpdate(BookDTO bookDTO) {
         LOG.debug("Request to partially update Book : {}", bookDTO);
 
@@ -87,6 +92,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<Void> delete(Long id) {
         LOG.debug("Request to delete Book : {}", id);
         return bookRepository.deleteById(id);

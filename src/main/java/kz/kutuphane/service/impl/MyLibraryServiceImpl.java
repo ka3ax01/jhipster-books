@@ -6,6 +6,7 @@ import kz.kutuphane.domain.User;
 import kz.kutuphane.domain.enumeration.ReadingStatus;
 import kz.kutuphane.repository.BookRepository;
 import kz.kutuphane.repository.LibraryEntryRepository;
+import kz.kutuphane.security.AuthoritiesConstants;
 import kz.kutuphane.service.MyLibraryService;
 import kz.kutuphane.service.UserService;
 import kz.kutuphane.service.dto.LibraryEntryDTO;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.relational.core.query.Criteria;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -25,6 +27,7 @@ import reactor.core.publisher.Mono;
 
 @Service
 @Transactional
+@PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.USER + "', '" + AuthoritiesConstants.ADMIN + "')")
 public class MyLibraryServiceImpl implements MyLibraryService {
 
     private static final Logger LOG = LoggerFactory.getLogger(MyLibraryServiceImpl.class);

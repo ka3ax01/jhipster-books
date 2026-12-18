@@ -4,6 +4,7 @@ import kz.kutuphane.domain.LibraryEntry;
 import kz.kutuphane.domain.Shelf;
 import kz.kutuphane.repository.LibraryEntryRepository;
 import kz.kutuphane.repository.ShelfRepository;
+import kz.kutuphane.security.AuthoritiesConstants;
 import kz.kutuphane.service.MyShelfService;
 import kz.kutuphane.service.UserService;
 import kz.kutuphane.service.dto.LibraryEntryDTO;
@@ -17,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -25,6 +27,7 @@ import reactor.core.publisher.Mono;
 /** Service implementation for managing the current user's shelves. */
 @Service
 @Transactional
+@PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.USER + "', '" + AuthoritiesConstants.ADMIN + "')")
 public class MyShelfServiceImpl implements MyShelfService {
 
     private static final Logger LOG = LoggerFactory.getLogger(MyShelfServiceImpl.class);
