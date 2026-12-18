@@ -2,6 +2,7 @@ import './header.scss';
 
 import React, { useEffect, useRef } from 'react';
 import { Nav, Navbar } from 'react-bootstrap';
+import { NavLink } from 'react-router';
 
 import LoadingBar, { LoadingBarRef } from 'react-top-loading-bar';
 
@@ -49,6 +50,9 @@ const Header = (props: IHeaderProps) => {
         <Navbar.Collapse id="header-tabs">
           <Nav className="ms-auto">
             <Home />
+            <Nav.Link as={NavLink} to="/book">
+              Catalog
+            </Nav.Link>
             {props.isAuthenticated && <EntitiesMenu />}
             {props.isAuthenticated && props.isAdmin && (
               <AdminMenu showOpenAPI={props.isOpenAPIEnabled} showDatabase={!props.isInProduction} />

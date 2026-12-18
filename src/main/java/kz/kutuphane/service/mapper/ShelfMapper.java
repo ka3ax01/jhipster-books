@@ -31,6 +31,7 @@ public interface ShelfMapper extends EntityMapper<ShelfDTO, Shelf> {
     @Named("libraryEntryId")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
+    @Mapping(target = "book.id", source = "bookId")
     LibraryEntryDTO toDtoLibraryEntryId(LibraryEntry libraryEntry);
 
     @Named("libraryEntryIdSet")

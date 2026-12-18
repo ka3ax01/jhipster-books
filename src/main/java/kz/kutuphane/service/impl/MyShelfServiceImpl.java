@@ -5,6 +5,7 @@ import kz.kutuphane.domain.Shelf;
 import kz.kutuphane.repository.LibraryEntryRepository;
 import kz.kutuphane.repository.ShelfRepository;
 import kz.kutuphane.security.AuthoritiesConstants;
+import kz.kutuphane.service.MyLibraryService;
 import kz.kutuphane.service.MyShelfService;
 import kz.kutuphane.service.UserService;
 import kz.kutuphane.service.dto.LibraryEntryDTO;
@@ -34,6 +35,7 @@ public class MyShelfServiceImpl implements MyShelfService {
 
     private final ShelfRepository shelfRepository;
     private final LibraryEntryRepository libraryEntryRepository;
+    private final MyLibraryService myLibraryService;
     private final UserService userService;
     private final ShelfMapper shelfMapper;
     private final LibraryEntryMapper libraryEntryMapper;
@@ -41,12 +43,14 @@ public class MyShelfServiceImpl implements MyShelfService {
     public MyShelfServiceImpl(
         ShelfRepository shelfRepository,
         LibraryEntryRepository libraryEntryRepository,
+        MyLibraryService myLibraryService,
         UserService userService,
         ShelfMapper shelfMapper,
         LibraryEntryMapper libraryEntryMapper
     ) {
         this.shelfRepository = shelfRepository;
         this.libraryEntryRepository = libraryEntryRepository;
+        this.myLibraryService = myLibraryService;
         this.userService = userService;
         this.shelfMapper = shelfMapper;
         this.libraryEntryMapper = libraryEntryMapper;
@@ -127,9 +131,7 @@ public class MyShelfServiceImpl implements MyShelfService {
         LOG.debug("Request to add Book {} to Shelf {}", bookId, shelfId);
         return shelfForUpdate(shelfId)
             .flatMap(shelf ->
-                libraryEntry(bookId, shelf.getUserId()).flatMap(entry ->
-                    shelfRepository.addEntry(shelfId, shelf.getUserId(), entry.getId())
-                )
+                myLibraryService.addBook(bookId).flatMap(entry -> shelfRepository.addEntry(shelfId, shelf.getUserId(), entry.getId()))
             )
             .then();
     }

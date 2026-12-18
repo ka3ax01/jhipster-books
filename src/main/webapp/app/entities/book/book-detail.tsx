@@ -5,6 +5,9 @@ import { Link, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { useLibraryAccess } from 'app/modules/my-library/access';
+import BookLink from './book-link';
+import AddBook from 'app/modules/my-library/add-book';
 import { APP_DATE_FORMAT } from 'app/config/constants';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 
@@ -12,6 +15,7 @@ import { getEntity } from './book.reducer';
 
 export const BookDetail = () => {
   const dispatch = useAppDispatch();
+  const { isAdmin, canUseLibrary } = useLibraryAccess();
 
   const { id } = useParams<'id'>();
 
@@ -52,15 +56,20 @@ export const BookDetail = () => {
           <dt>
             <span id="url">Url</span>
           </dt>
-          <dd>{bookEntity.url}</dd>
+          <dd>
+            <BookLink url={bookEntity.url} />
+          </dd>
         </dl>
         <Button as={Link as any} to="/book" replace variant="info" data-cy="entityDetailsBackButton">
           <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Back</span>
         </Button>
         &nbsp;
-        <Button as={Link as any} to={`/book/${bookEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Edit</span>
-        </Button>
+        {canUseLibrary && bookEntity.id === Number(id) && <AddBook book={bookEntity} />}
+        {isAdmin && (
+          <Button as={Link as any} to={`/book/${bookEntity.id}/edit`} replace variant="primary">
+            <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Edit</span>
+          </Button>
+        )}
       </Col>
     </Row>
   );

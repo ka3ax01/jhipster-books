@@ -1,10 +1,9 @@
 import React from 'react';
-import { Route } from 'react-router'; // eslint-disable-line
+import { Route } from 'react-router';
 
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 import PageNotFound from 'app/shared/error/page-not-found';
 
-import Book from './book';
 import LibraryEntry from './library-entry';
 import Shelf from './shelf';
 /* jhipster-needle-add-route-import - JHipster will add routes here */
@@ -14,7 +13,6 @@ export default () => {
     <div>
       <ErrorBoundaryRoutes>
         {/* prettier-ignore */}
-        <Route path="/book/*" element={<Book />} />
         <Route path="/library-entry/*" element={<LibraryEntry />} />
         <Route path="/shelf/*" element={<Shelf />} />
         {/* jhipster-needle-add-route-path - JHipster will add routes here */}

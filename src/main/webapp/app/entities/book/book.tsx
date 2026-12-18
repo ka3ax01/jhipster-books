@@ -6,6 +6,9 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { useLibraryAccess } from 'app/modules/my-library/access';
+import BookLink from './book-link';
+import AddBook from 'app/modules/my-library/add-book';
 import { APP_DATE_FORMAT } from 'app/config/constants';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { overridePaginationStateWithQueryParams } from 'app/shared/util/entity-utils';
@@ -15,6 +18,7 @@ import { getEntities } from './book.reducer';
 
 export const Book = () => {
   const dispatch = useAppDispatch();
+  const { isAdmin, canUseLibrary } = useLibraryAccess();
 
   const pageLocation = useLocation();
   const navigate = useNavigate();
@@ -99,10 +103,12 @@ export const Book = () => {
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
             <FontAwesomeIcon icon="sync" spin={loading} /> Refresh list
           </Button>
-          <Link to="/book/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
-            <FontAwesomeIcon icon="plus" />
-            &nbsp; Create a new Book
-          </Link>
+          {isAdmin && (
+            <Link to="/book/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
+              <FontAwesomeIcon icon="plus" />
+              &nbsp; Create a new Book
+            </Link>
+          )}
         </div>
       </h2>
       <div className="table-responsive">
@@ -147,31 +153,38 @@ export const Book = () => {
                   <td>{book.price}</td>
                   <td>{book.description}</td>
                   <td>{book.publishedDate ? <TextFormat type="date" value={book.publishedDate} format={APP_DATE_FORMAT} /> : null}</td>
-                  <td>{book.url}</td>
+                  <td>
+                    <BookLink url={book.url} />
+                  </td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/book/${book.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
                         <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">View</span>
                       </Button>
-                      <Button
-                        as={Link as any}
-                        to={`/book/${book.id}/edit?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`}
-                        variant="primary"
-                        size="sm"
-                        data-cy="entityEditButton"
-                      >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Edit</span>
-                      </Button>
-                      <Button
-                        onClick={() =>
-                          (globalThis.location.href = `/book/${book.id}/delete?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`)
-                        }
-                        variant="danger"
-                        size="sm"
-                        data-cy="entityDeleteButton"
-                      >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Delete</span>
-                      </Button>
+                      {canUseLibrary && <AddBook book={book} />}
+                      {isAdmin && (
+                        <>
+                          <Button
+                            as={Link as any}
+                            to={`/book/${book.id}/edit?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`}
+                            variant="primary"
+                            size="sm"
+                            data-cy="entityEditButton"
+                          >
+                            <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Edit</span>
+                          </Button>
+                          <Button
+                            onClick={() =>
+                              (globalThis.location.href = `/book/${book.id}/delete?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`)
+                            }
+                            variant="danger"
+                            size="sm"
+                            data-cy="entityDeleteButton"
+                          >
+                            <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Delete</span>
+                          </Button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>

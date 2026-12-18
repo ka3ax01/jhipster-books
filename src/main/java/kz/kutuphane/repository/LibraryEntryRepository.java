@@ -37,6 +37,10 @@ public interface LibraryEntryRepository extends ReactiveCrudRepository<LibraryEn
     @Query("SELECT * FROM library_entry entity WHERE entity.book_id = :book_id and entity.user_id = :user_id")
     Mono<LibraryEntry> findByBookIdAndUserId(long book_id, long user_id);
 
+    // Serialize first-time additions even when the same book is added to two different shelves.
+    @Query("SELECT id FROM jhi_user WHERE id = :userId FOR UPDATE")
+    Mono<Long> lockLibraryOwner(Long userId);
+
     @Query("SELECT * FROM library_entry entity WHERE entity.book_id IS NULL")
     Flux<LibraryEntry> findAllWhereBookIsNull();
 

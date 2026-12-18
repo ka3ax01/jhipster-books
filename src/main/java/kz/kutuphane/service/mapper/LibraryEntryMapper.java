@@ -36,6 +36,7 @@ public interface LibraryEntryMapper extends EntityMapper<LibraryEntryDTO, Librar
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     @Mapping(target = "title", source = "title")
+    @Mapping(target = "url", source = "url")
     BookDTO toDtoBookTitle(Book book);
 
     @Named("shelfName")

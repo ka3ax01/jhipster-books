@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { convertDateTimeFromServer, convertDateTimeToServer, displayDefaultDateTime } from 'app/shared/util/date-utils';
 
+import { parseBookUrl } from './book-link';
 import { createEntity, getEntity, reset, updateEntity } from './book.reducer';
 
 export const BookUpdate = () => {
@@ -143,12 +144,14 @@ export const BookUpdate = () => {
                 placeholder="YYYY-MM-DD HH:mm"
               />
               <ValidatedField
-                label="Url"
+                label="URL"
                 id="book-url"
                 name="url"
                 data-cy="url"
-                type="text"
+                type="url"
+                placeholder="https://example.com/book"
                 validate={{
+                  validate: value => !value || !!parseBookUrl(value) || 'Use an HTTP or HTTPS URL without credentials.',
                   maxLength: { value: 2048, message: 'This field cannot be longer than 2048 characters.' },
                 }}
               />

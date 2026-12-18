@@ -13,7 +13,6 @@ import kz.kutuphane.service.dto.LibraryEntryDTO;
 import kz.kutuphane.service.mapper.LibraryEntryMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -60,7 +59,8 @@ public class MyLibraryServiceImpl implements MyLibraryService {
             .requireCurrentUser()
             .flatMap(user ->
                 libraryEntryRepository
-                    .findByBookIdAndUserId(bookId, user.getId())
+                    .lockLibraryOwner(user.getId())
+                    .flatMap(id -> libraryEntryRepository.findByBookIdAndUserId(bookId, id))
                     .switchIfEmpty(Mono.defer(() -> createEntry(user, bookId)))
             )
             .flatMap(entry -> libraryEntryRepository.findOneWithEagerRelationships(entry.getId()))
@@ -151,11 +151,7 @@ public class MyLibraryServiceImpl implements MyLibraryService {
                 entry.setStatus(ReadingStatus.UNSET);
                 entry.setFavorite(false);
 
-                return libraryEntryRepository
-                    .save(entry)
-                    .onErrorResume(DuplicateKeyException.class, error ->
-                        libraryEntryRepository.findByBookIdAndUserId(bookId, user.getId()).switchIfEmpty(Mono.error(error))
-                    );
+                return libraryEntryRepository.save(entry);
             });
     }
 }

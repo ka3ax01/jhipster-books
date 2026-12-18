@@ -1,5 +1,7 @@
 package kz.kutuphane.service.impl;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import kz.kutuphane.domain.criteria.BookCriteria;
 import kz.kutuphane.repository.BookRepository;
 import kz.kutuphane.security.AuthoritiesConstants;
@@ -9,9 +11,11 @@ import kz.kutuphane.service.mapper.BookMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -36,6 +40,7 @@ public class BookServiceImpl implements BookService {
     @Override
     @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<BookDTO> save(BookDTO bookDTO) {
+        validateBookUrl(bookDTO.getUrl());
         LOG.debug("Request to save Book : {}", bookDTO);
         return bookRepository.save(bookMapper.toEntity(bookDTO)).map(bookMapper::toDto);
     }
@@ -43,6 +48,7 @@ public class BookServiceImpl implements BookService {
     @Override
     @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<BookDTO> update(BookDTO bookDTO) {
+        validateBookUrl(bookDTO.getUrl());
         LOG.debug("Request to update Book : {}", bookDTO);
         return bookRepository.save(bookMapper.toEntity(bookDTO)).map(bookMapper::toDto);
     }
@@ -50,6 +56,7 @@ public class BookServiceImpl implements BookService {
     @Override
     @PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public Mono<BookDTO> partialUpdate(BookDTO bookDTO) {
+        validateBookUrl(bookDTO.getUrl());
         LOG.debug("Request to partially update Book : {}", bookDTO);
 
         return bookRepository
@@ -96,5 +103,27 @@ public class BookServiceImpl implements BookService {
     public Mono<Void> delete(Long id) {
         LOG.debug("Request to delete Book : {}", id);
         return bookRepository.deleteById(id);
+    }
+
+    private static void validateBookUrl(String url) {
+        if (url == null || url.isEmpty()) {
+            return;
+        }
+        try {
+            URI uri = new URI(url);
+            if (
+                url.length() <= 2048 &&
+                ("https".equalsIgnoreCase(uri.getScheme()) || "http".equalsIgnoreCase(uri.getScheme())) &&
+                uri.getHost() != null &&
+                uri.getRawUserInfo() == null &&
+                uri.getPort() <= 65535 &&
+                !url.chars().anyMatch(Character::isWhitespace)
+            ) {
+                return;
+            }
+        } catch (URISyntaxException ignored) {
+            // Invalid syntax and unsupported schemes share the same validation message.
+        }
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Use an HTTP or HTTPS URL without credentials.");
     }
 }

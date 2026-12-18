@@ -1,21 +1,32 @@
 import React from 'react';
-// eslint-disable-line
 
-import MenuItem from 'app/shared/layout/menus/menu-item'; // eslint-disable-line
+import { useLibraryAccess } from 'app/modules/my-library/access';
+import MenuItem from 'app/shared/layout/menus/menu-item';
 
 const EntitiesMenu = () => {
+  const { isAdmin, canUseLibrary } = useLibraryAccess();
   return (
     <>
-      {/* prettier-ignore */}
-      <MenuItem icon="asterisk" to="/book">
-        Book
-      </MenuItem>
-      <MenuItem icon="asterisk" to="/library-entry">
-        Library Entry
-      </MenuItem>
-      <MenuItem icon="asterisk" to="/shelf">
-        Shelf
-      </MenuItem>
+      {canUseLibrary && (
+        <>
+          <MenuItem icon="asterisk" to="/my/library">
+            My library
+          </MenuItem>
+          <MenuItem icon="asterisk" to="/my/shelves">
+            My shelves
+          </MenuItem>
+        </>
+      )}
+      {isAdmin && (
+        <>
+          <MenuItem icon="asterisk" to="/library-entry">
+            All library entries
+          </MenuItem>
+          <MenuItem icon="asterisk" to="/shelf">
+            All shelves
+          </MenuItem>
+        </>
+      )}
       {/* jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here */}
     </>
   );

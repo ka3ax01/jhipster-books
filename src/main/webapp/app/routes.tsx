@@ -15,6 +15,9 @@ import { Authority } from 'app/shared/jhipster/constants';
 
 const loading = <div>loading ...</div>;
 
+const Book = React.lazy(() => import('app/entities/book'));
+const PersonalLibrary = React.lazy(() => import('app/modules/my-library'));
+
 const Account = React.lazy(() => import('app/modules/account'));
 
 const Admin = React.lazy(() => import('app/modules/administration'));
@@ -24,6 +27,15 @@ const AppRoutes = () => {
       <Suspense fallback={loading}>
         <ErrorBoundaryRoutes>
           <Route index element={<Home />} />
+          <Route path="book/*" element={<Book />} />
+          <Route
+            path="my/*"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.USER, Authority.ADMIN]}>
+                <PersonalLibrary />
+              </PrivateRoute>
+            }
+          />
           <Route path="login" element={<Login />} />
           <Route path="logout" element={<Logout />} />
           <Route path="account">
@@ -53,7 +65,7 @@ const AppRoutes = () => {
           <Route
             path="*"
             element={
-              <PrivateRoute hasAnyAuthorities={[Authority.USER]}>
+              <PrivateRoute hasAnyAuthorities={[Authority.ADMIN]}>
                 <EntitiesRoutes />
               </PrivateRoute>
             }
