@@ -1,11 +1,13 @@
 package kz.kutuphane.service.impl;
 
 import kz.kutuphane.repository.LibraryEntryRepository;
+import kz.kutuphane.security.AuthoritiesConstants;
 import kz.kutuphane.service.LibraryEntryService;
 import kz.kutuphane.service.dto.LibraryEntryDTO;
 import kz.kutuphane.service.mapper.LibraryEntryMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
@@ -16,6 +18,7 @@ import reactor.core.publisher.Mono;
  */
 @Service
 @Transactional
+@PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
 public class LibraryEntryServiceImpl implements LibraryEntryService {
 
     private static final Logger LOG = LoggerFactory.getLogger(LibraryEntryServiceImpl.class);

@@ -1,12 +1,12 @@
 package kz.kutuphane.config;
 
 import static org.springframework.security.config.Customizer.withDefaults;
-import static org.springframework.security.web.server.util.matcher.ServerWebExchangeMatchers.pathMatchers;
 
 import kz.kutuphane.security.AuthoritiesConstants;
 import kz.kutuphane.web.filter.SpaWebFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.ReactiveAuthenticationManager;
 import org.springframework.security.authentication.UserDetailsRepositoryReactiveAuthenticationManager;
 import org.springframework.security.config.annotation.method.configuration.EnableReactiveMethodSecurity;
@@ -77,6 +77,12 @@ public class SecurityConfiguration {
                     .pathMatchers("/api/account/reset-password/init").permitAll()
                     .pathMatchers("/api/account/reset-password/finish").permitAll()
                     .pathMatchers("/api/admin/**").hasAuthority(AuthoritiesConstants.ADMIN)
+                    .pathMatchers(HttpMethod.GET, "/api/books/**").permitAll()
+                    .pathMatchers("/api/books/**").hasAuthority(AuthoritiesConstants.ADMIN)
+                    .pathMatchers("/api/shelves/**", "/api/library-entries/**")
+                        .hasAuthority(AuthoritiesConstants.ADMIN)
+                    .pathMatchers("/api/my/library/**", "/api/my/shelves/**")
+                        .hasAnyAuthority(AuthoritiesConstants.USER, AuthoritiesConstants.ADMIN)
                     .pathMatchers("/api/**").authenticated()
                     .pathMatchers("/services/**").authenticated()
                     .pathMatchers("/v3/api-docs/**").hasAuthority(AuthoritiesConstants.ADMIN)

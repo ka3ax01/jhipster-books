@@ -1,11 +1,13 @@
 package kz.kutuphane.service.impl;
 
 import kz.kutuphane.repository.ShelfRepository;
+import kz.kutuphane.security.AuthoritiesConstants;
 import kz.kutuphane.service.ShelfService;
 import kz.kutuphane.service.dto.ShelfDTO;
 import kz.kutuphane.service.mapper.ShelfMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
@@ -16,6 +18,7 @@ import reactor.core.publisher.Mono;
  */
 @Service
 @Transactional
+@PreAuthorize("hasAuthority('" + AuthoritiesConstants.ADMIN + "')")
 public class ShelfServiceImpl implements ShelfService {
 
     private static final Logger LOG = LoggerFactory.getLogger(ShelfServiceImpl.class);
